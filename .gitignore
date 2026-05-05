@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+
+# RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Data (raw and intermediate datasets are not redistributed)
+data/
+*.csv
+*.dta
+*.rds
+*.RData
+
+# Outputs
+output/
+figures_out/
+*.log
+
+# Editor / IDE
+.vscode/
+.idea/
