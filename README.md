@@ -2,11 +2,11 @@
 
 **A Study of Voting Behaviour and Congressional Rhetoric**
 
-Master's thesis by **Tommaso Ruzzon**, supervised by Prof. Daniel Wilhelm, PhD
+Master's thesis by **Tommaso Ruzzon**
 (Ludwig-Maximilians-Universität München, January 2025).
 
 - Full thesis: [`thesis/Master_Thesis.pdf`](thesis/Master_Thesis.pdf)
-- Code documentation: [`thesis/documentation.pdf`](thesis/documentation.pdf)
+- Code documentation: [`thesis/documentation.md`](thesis/documentation.md)
 
 ---
 
@@ -53,7 +53,7 @@ and specification variations.
 ```
 ├── thesis/
 │   ├── Master_Thesis.pdf       # Full thesis
-│   └── documentation.pdf       # Code & data documentation
+│   └── documentation.md        # Code & data documentation
 └── code/
     ├── 01_data_creation/       # Build analysis datasets (R)
     ├── 02_preprocessing/       # Clean & lemmatize speech text (Python)
@@ -68,7 +68,7 @@ The numeric prefixes reflect the order in which the scripts are intended to run.
 
 ## Script reference
 
-The following mirrors `thesis/documentation.pdf`, with one-line descriptions of
+The following mirrors [`thesis/documentation.md`](thesis/documentation.md), with one-line descriptions of
 each script. Some intermediate exploratory scripts and alternative
 polarization estimators (Wordfish, Wordscores) are intentionally omitted from
 the public release to keep the pipeline focused on the methods reported in the
@@ -76,70 +76,70 @@ thesis.
 
 ### `code/01_data_creation/` — R
 
-| Script | Purpose |
-| --- | --- |
-| `data_creation_cps_ipums_clean.R` | Cleans and processes CPS IPUMS income micro-data. |
-| `data_creation_anes_ideo_partisan.R` | Extracts individual ideology and partisanship variables from ANES. |
-| `data_creation_ideopolarization.R` | Computes constituency polarization for U.S. states across decades from individual ideology data. |
-| `data_creation_urbanization.R` | Builds an urban-percentage panel by state and year from U.S. Census data. |
-| `data_creation_realincomepc.R` | Processes state-level real per-capita income, averaging consecutive years for analysis. |
-| `data_creation_gini_68_23.R` | Computes Gini coefficients and inverted Pareto-Lorenz coefficients, 1968–2023. |
-| `data_creation_gini_iv_68_23.R` | Builds the predicted-inequality series used as instrumental variables. |
-| `data_creation_speech_data_GST.R` | Processes the Gentzkow, Shapiro & Taddy (2018) parsed speech data and merges descriptions / speaker maps. |
-| `data_creation_matched_speech_vv.R` | Merges speech data with DW-NOMINATE, matching speakers by name. |
-| `data_creation_matched_speech_vv_clean_filtered.R` | Filters speeches to state–year cells containing both Democratic and Republican members. |
-| `data_creation_speaker_congress_nom.R` | Aggregates speech data by speaker × Congress for legislator-level analysis. |
-| `data_creation_speech_topics_vv_lemma.R` | Filters speeches to economic and social topics and prepares them for sentiment analysis. |
-| `data_creation_constituency_garand.R` | Variables and 1972–2004 window used to replicate Garand (2010). |
-| `data_creation_constituency.R` | Variables and 1972–2020 window used in constituency-polarization models. |
-| `data_creation_party_voting.R` | Variables used in roll-call voting polarization models. |
-| `data_creation_gini_iv_nom_sentimentpol_house.R` | Variables used in rhetorical polarization models. |
+| Script                                               | Purpose                                                                                                   |
+| ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `data_creation_cps_ipums_clean.R`                  | Cleans and processes CPS IPUMS income micro-data.                                                         |
+| `data_creation_anes_ideo_partisan.R`               | Extracts individual ideology and partisanship variables from ANES.                                        |
+| `data_creation_ideopolarization.R`                 | Computes constituency polarization for U.S. states across decades from individual ideology data.          |
+| `data_creation_urbanization.R`                     | Builds an urban-percentage panel by state and year from U.S. Census data.                                 |
+| `data_creation_realincomepc.R`                     | Processes state-level real per-capita income, averaging consecutive years for analysis.                   |
+| `data_creation_gini_68_23.R`                       | Computes Gini coefficients and inverted Pareto-Lorenz coefficients, 1968–2023.                           |
+| `data_creation_gini_iv_68_23.R`                    | Builds the predicted-inequality series used as instrumental variables.                                    |
+| `data_creation_speech_data_GST.R`                  | Processes the Gentzkow, Shapiro & Taddy (2018) parsed speech data and merges descriptions / speaker maps. |
+| `data_creation_matched_speech_vv.R`                | Merges speech data with DW-NOMINATE, matching speakers by name.                                           |
+| `data_creation_matched_speech_vv_clean_filtered.R` | Filters speeches to state–year cells containing both Democratic and Republican members.                  |
+| `data_creation_speaker_congress_nom.R`             | Aggregates speech data by speaker × Congress for legislator-level analysis.                              |
+| `data_creation_speech_topics_vv_lemma.R`           | Filters speeches to economic and social topics and prepares them for sentiment analysis.                  |
+| `data_creation_constituency_garand.R`              | Variables and 1972–2004 window used to replicate Garand (2010).                                          |
+| `data_creation_constituency.R`                     | Variables and 1972–2020 window used in constituency-polarization models.                                 |
+| `data_creation_party_voting.R`                     | Variables used in roll-call voting polarization models.                                                   |
+| `data_creation_gini_iv_nom_sentimentpol_house.R`   | Variables used in rhetorical polarization models.                                                         |
 
 ### `code/02_preprocessing/` — Python
 
-| Script | Purpose |
-| --- | --- |
-| `clean_matched_speech_vv.py` | Preprocesses and stems speeches as input to the Structural Topic Model. |
-| `lemmatize_matched_speech_vv.py` | Preprocesses and lemmatizes speeches as input to sentiment analysis. |
+| Script                             | Purpose                                                                 |
+| ---------------------------------- | ----------------------------------------------------------------------- |
+| `clean_matched_speech_vv.py`     | Preprocesses and stems speeches as input to the Structural Topic Model. |
+| `lemmatize_matched_speech_vv.py` | Preprocesses and lemmatizes speeches as input to sentiment analysis.    |
 
 ### `code/03_notebooks/` — Colab / Jupyter
 
-| Notebook | Purpose |
-| --- | --- |
-| `stm_thesis.ipynb` | Fits the Structural Topic Model on speech data with party and inequality covariates. |
-| `sentiment_prediction_thesis.ipynb` | Applies sentiment analysis to speeches using a fine-tuned DistilRoBERTa model. |
+| Notebook                              | Purpose                                                                              |
+| ------------------------------------- | ------------------------------------------------------------------------------------ |
+| `stm_thesis.ipynb`                  | Fits the Structural Topic Model on speech data with party and inequality covariates. |
+| `sentiment_prediction_thesis.ipynb` | Applies sentiment analysis to speeches using a fine-tuned DistilRoBERTa model.       |
 
 ### `code/04_analysis/` — R
 
-| Script | Purpose |
-| --- | --- |
-| `analysis_voteview.R` | Analyzes polarization and party-mean differences in DW-NOMINATE. |
-| `analysis_matched_speech_vv.R` | Counts of speeches and variances in DW-NOMINATE; word-cloud generation. |
-| `analysis_speech_sentiment_topics_vv.R` | Prevalence of economic vs. social speeches over time. |
+| Script                                    | Purpose                                                                 |
+| ----------------------------------------- | ----------------------------------------------------------------------- |
+| `analysis_voteview.R`                   | Analyzes polarization and party-mean differences in DW-NOMINATE.        |
+| `analysis_matched_speech_vv.R`          | Counts of speeches and variances in DW-NOMINATE; word-cloud generation. |
+| `analysis_speech_sentiment_topics_vv.R` | Prevalence of economic vs. social speeches over time.                   |
 
 ### `code/05_regressions/` — R
 
-| Script | Purpose |
-| --- | --- |
-| `regressions_constituency.R` | **Table 1.** Ideology on party ID, inequality, and their interaction. |
-| `regressions_party_voting.R` | **Table 2.** Roll-call ideology on party, inequality, constituency polarization, and interactions. |
-| `regressions_party_rhetoric.R` | **Table 3.** Rhetorical polarization across economic and social macro-topics. |
+| Script                           | Purpose                                                                                                  |
+| -------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `regressions_constituency.R`   | **Table 1.** Ideology on party ID, inequality, and their interaction.                              |
+| `regressions_party_voting.R`   | **Table 2.** Roll-call ideology on party, inequality, constituency polarization, and interactions. |
+| `regressions_party_rhetoric.R` | **Table 3.** Rhetorical polarization across economic and social macro-topics.                      |
 
 ### `code/06_robustness/` — R
 
-| Script | Purpose |
-| --- | --- |
-| `robustness_constituency.R` | Robustness checks for constituency-polarization models. |
-| `robustness_party_voting.R` | Robustness checks for roll-call voting polarization models. |
-| `robustness_party_rhetoric.R` | Robustness checks for rhetorical polarization models. |
+| Script                          | Purpose                                                     |
+| ------------------------------- | ----------------------------------------------------------- |
+| `robustness_constituency.R`   | Robustness checks for constituency-polarization models.     |
+| `robustness_party_voting.R`   | Robustness checks for roll-call voting polarization models. |
+| `robustness_party_rhetoric.R` | Robustness checks for rhetorical polarization models.       |
 
 ### `code/07_figures/` — R
 
-| Script | Purpose |
-| --- | --- |
-| `plot_figure1.R` | Figure 1: time series of roll-call ideology in the House of Representatives. |
+| Script             | Purpose                                                                           |
+| ------------------ | --------------------------------------------------------------------------------- |
+| `plot_figure1.R` | Figure 1: time series of roll-call ideology in the House of Representatives.      |
 | `plot_figure3.R` | Figure 3: time series of national averages of income inequality and polarization. |
-| `plot_figure4.R` | Figure 4: topical perspectives from the STM. |
+| `plot_figure4.R` | Figure 4: topical perspectives from the STM.                                      |
 
 ## Data
 
@@ -147,16 +147,16 @@ The raw datasets are **not** redistributed in this repository — several have
 size or licensing constraints. **They are available upon request** (contact
 below). The scripts expect inputs from the following public sources:
 
-| Source | Used for |
-| --- | --- |
-| Voteview (`voteview.com`) | DW-NOMINATE ideal points, member metadata |
-| Gentzkow, Shapiro & Taddy (2018) — Hein-Daily parsed corpus | Speech text, speaker–speech link |
-| IPUMS CPS | Income micro-data for state Gini construction |
-| ANES Time Series Cumulative File | Voter ideology / partisanship |
-| Erikson, Wright & McIver state polls | State-level mass ideological polarization |
-| FRED | Real per-capita state income |
-| U.S. Census / ACS | State urbanization |
-| Guetzkow, Western & Rosenfeld | Comparison family-income Gini (Garand replication) |
+| Source                                                       | Used for                                           |
+| ------------------------------------------------------------ | -------------------------------------------------- |
+| Voteview (`voteview.com`)                                  | DW-NOMINATE ideal points, member metadata          |
+| Gentzkow, Shapiro & Taddy (2018) — Hein-Daily parsed corpus | Speech text, speaker–speech link                  |
+| IPUMS CPS                                                    | Income micro-data for state Gini construction      |
+| ANES Time Series Cumulative File                             | Voter ideology / partisanship                      |
+| Erikson, Wright & McIver state polls                         | State-level mass ideological polarization          |
+| FRED                                                         | Real per-capita state income                       |
+| U.S. Census / ACS                                            | State urbanization                                 |
+| Guetzkow, Western & Rosenfeld                                | Comparison family-income Gini (Garand replication) |
 
 To request the prepared analysis datasets, contact
 **t.ruzzon@campus.lmu.de**.
