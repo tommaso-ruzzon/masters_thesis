@@ -158,9 +158,6 @@ below). The scripts expect inputs from the following public sources:
 | U.S. Census / ACS                                            | State urbanization                                 |
 | Guetzkow, Western & Rosenfeld                                | Comparison family-income Gini (Garand replication) |
 
-To request the prepared analysis datasets, contact
-**t.ruzzon@campus.lmu.de**.
-
 ## Reproducing the analysis
 
 End-to-end run order matches the directory numbering:
@@ -203,12 +200,3 @@ If you use this code or thesis, please cite:
   the 43rd–114th Congresses: Parsed Speeches and Phrase Counts.*
 - Garand, J. C. (2010). Income Inequality, Party Polarization, and Roll-Call
   Voting in the U.S. Senate. *The Journal of Politics*, 72(4), 1109–1128.
-
-## Contact
-
-**Tommaso Ruzzon** — t.ruzzon@campus.lmu.de
-
-## License
-
-Code is released under the MIT License — see [`LICENSE`](LICENSE).
-The thesis PDF is © Tommaso Ruzzon, 2025; redistribution requires permission.

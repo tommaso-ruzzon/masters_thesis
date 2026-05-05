@@ -4,8 +4,7 @@
 A Study of Voting Behaviour and Congressional Rhetoric**
 
 Tommaso Ruzzon — Ludwig-Maximilians-Universität München
-Instructor: Prof. Daniel Wilhelm, PhD
-January 28, 2025
+January 2025
 
 ---
 
@@ -17,7 +16,7 @@ Scripts for the initial extensive analysis of raw data, as well as those for
 estimating alternative polarization measures (e.g., scaling methods like
 Wordfish and Wordscores), are excluded to maintain focus on the primary
 methodologies. The datasets are not included in this repository due to their
-size, but **are available upon request** at `t.ruzzon@campus.lmu.de`.
+size, but are available upon request.
 
 In the listings below, only the variable part of each filename is shown. For
 example, in `code/01_data_creation/`, files follow the pattern
